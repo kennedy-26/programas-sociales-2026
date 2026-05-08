@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Programas Sociales – Municipalidad Distrital de Los Baños del Inca</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --azul:     #1A3A6B;
+    --azul-med: #2B5CA8;
+    --celeste:  #3AAEDC;
+    --verde:    #2E9E6B;
+    --verde-cl: #3DC98A;
+    --amarillo: #F5C842;
+    --amarillo-cl: #FFE57A;
+    --blanco:   #F8FBFF;
+    --gris:     #E8F0F7;
+    --texto:    #1A2B3C;
+    --sombra:   rgba(26,58,107,0.13);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--blanco);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 320px;
+    background: linear-gradient(135deg, var(--azul) 0%, var(--azul-med) 45%, var(--celeste) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 80px;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 20%, rgba(58,174,220,.22) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 80%, rgba(46,158,107,.18) 0%, transparent 60%);
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.28);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(6px);
+    animation: fadeDown .7s ease both;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 5vw, 3.2rem);
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    max-width: 700px;
+    animation: fadeDown .8s .1s ease both;
+  }
+
+  .hero h1 span { color: var(--amarillo); }
+
+  .hero p {
+    margin-top: 16px;
+    color: rgba(255,255,255,.82);
+    font-size: 1.05rem;
+    font-weight: 300;
+    max-width: 560px;
+    animation: fadeDown .8s .2s ease both;
+  }
+
+  /* Horario pill */
+  .horario-pill {
+    margin-top: 28px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amarillo);
+    color: var(--azul);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 10px 24px;
+    border-radius: 999px;
+    box-shadow: 0 4px 20px rgba(245,200,66,.45);
+    animation: fadeDown .8s .3s ease both;
+  }
+  .horario-pill svg { flex-shrink: 0; }
+
+  /* Wave separator */
+  .wave {
+    display: block;
+    margin-top: -2px;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+  .wave svg { display: block; }
+
+  /* ── LAYOUT ── */
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--azul);
+    margin-bottom: 32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--celeste), transparent);
+    border-radius: 2px;
+  }
+
+  /* ── CARDS GRID ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 28px;
+    padding: 56px 0 72px;
+  }
+
+  .card {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 2px 20px var(--sombra);
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    animation: fadeUp .6s ease both;
+  }
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 40px rgba(26,58,107,.18);
+  }
+
+  .card-header {
+    padding: 22px 24px 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    position: relative;
+  }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .card-num {
+    position: absolute;
+    top: 14px; right: 18px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    opacity: .45;
+  }
+
+  .card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.12rem;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-top: 4px;
+  }
+
+  .card-body {
+    padding: 0 24px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 2px;
+  }
+
+  ul.req {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  ul.req li {
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: #3a4a5c;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    line-height: 1.4;
+  }
+  ul.req li::before {
+    content: '▸';
+    font-size: 0.7rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .beneficio-box {
+    margin-top: auto;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  /* ── COLOR THEMES PER CARD ── */
+  /* Azul – Pensión 65 */
+  .c-azul .card-header { background: linear-gradient(135deg, #EBF2FF, #D6E8FF); }
+  .c-azul .card-icon   { background: var(--azul-med); color: #fff; }
+  .c-azul .card-num    { color: var(--azul-med); }
+  .c-azul h2           { color: var(--azul); }
+  .c-azul .tag         { background: #D0E2FF; color: var(--azul-med); }
+  .c-azul ul.req li::before { color: var(--azul-med); }
+  .c-azul .beneficio-box { background: #EBF2FF; color: var(--azul); border-left: 4px solid var(--azul-med); }
+
+  /* Verde – Contigo */
+  .c-verde .card-header { background: linear-gradient(135deg, #E6F9F1, #CCF2E0); }
+  .c-verde .card-icon   { background: var(--verde); color: #fff; }
+  .c-verde .card-num    { color: var(--verde); }
+  .c-verde h2           { color: #1a5c3e; }
+  .c-verde .tag         { background: #CCF2E0; color: #1a5c3e; }
+  .c-verde ul.req li::before { color: var(--verde); }
+  .c-verde .beneficio-box { background: #E6F9F1; color: #1a5c3e; border-left: 4px solid var(--verde); }
+
+  /* Celeste – Vaso de Leche */
+  .c-celeste .card-header { background: linear-gradient(135deg, #E0F5FF, #C2ECFF); }
+  .c-celeste .card-icon   { background: var(--celeste); color: #fff; }
+  .c-celeste .card-num    { color: var(--celeste); }
+  .c-celeste h2           { color: #0e5872; }
+  .c-celeste .tag         { background: #C2ECFF; color: #0e5872; }
+  .c-celeste ul.req li::before { color: var(--celeste); }
+  .c-celeste .beneficio-box { background: #E0F5FF; color: #0e5872; border-left: 4px solid var(--celeste); }
+
+  /* Amarillo – Juntos */
+  .c-amarillo .card-header { background: linear-gradient(135deg, #FFFBEA, #FFF0B0); }
+  .c-amarillo .card-icon   { background: var(--amarillo); color: var(--azul); }
+  .c-amarillo .card-num    { color: #8a6e00; }
+  .c-amarillo h2           { color: #5c4500; }
+  .c-amarillo .tag         { background: #FFF0B0; color: #7a5a00; }
+  .c-amarillo ul.req li::before { color: #c49b00; }
+  .c-amarillo .beneficio-box { background: #FFFBEA; color: #5c4500; border-left: 4px solid var(--amarillo); }
+
+  /* Azul 2 – SIS */
+  .c-azul2 .card-header { background: linear-gradient(135deg, #EEF1FF, #D9DFFF); }
+  .c-azul2 .card-icon   { background: #3B56D9; color: #fff; }
+  .c-azul2 .card-num    { color: #3B56D9; }
+  .c-azul2 h2           { color: #1c2a80; }
+  .c-azul2 .tag         { background: #D9DFFF; color: #1c2a80; }
+  .c-azul2 ul.req li::before { color: #3B56D9; }
+  .c-azul2 .beneficio-box { background: #EEF1FF; color: #1c2a80; border-left: 4px solid #3B56D9; }
+
+  /* Verde 2 – Beca 18 */
+  .c-verde2 .card-header { background: linear-gradient(135deg, #EDFFF5, #C5F5DC); }
+  .c-verde2 .card-icon   { background: #1D7D4E; color: #fff; }
+  .c-verde2 .card-num    { color: #1D7D4E; }
+  .c-verde2 h2           { color: #0e4428; }
+  .c-verde2 .tag         { background: #C5F5DC; color: #0e4428; }
+  .c-verde2 ul.req li::before { color: #1D7D4E; }
+  .c-verde2 .beneficio-box { background: #EDFFF5; color: #0e4428; border-left: 4px solid #1D7D4E; }
+
+  /* ── UBICACIÓN BANNER ── */
+  .ubicacion {
+    background: linear-gradient(135deg, var(--verde) 0%, var(--celeste) 100%);
+    color: #fff;
+    border-radius: 24px;
+    padding: 40px 44px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    margin-bottom: 72px;
+    box-shadow: 0 8px 40px rgba(46,158,107,.25);
+    flex-wrap: wrap;
+  }
+  .ubicacion-icon {
+    width: 68px; height: 68px;
+    background: rgba(255,255,255,.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.9rem;
+    flex-shrink: 0;
+  }
+  .ubicacion h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+  }
+  .ubicacion p { font-size: 0.92rem; opacity: .9; line-height: 1.6; }
+  .ubicacion .horario-tag {
+    margin-left: auto;
+    background: rgba(255,255,255,.2);
+    border: 1.5px solid rgba(255,255,255,.4);
+    border-radius: 14px;
+    padding: 18px 26px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+    min-width: 200px;
+  }
+  .ubicacion .horario-tag .ht-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    opacity: .8;
+    margin-bottom: 6px;
+  }
+  .ubicacion .horario-tag .ht-time {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .ubicacion .horario-tag .ht-days {
+    font-size: 0.78rem;
+    opacity: .85;
+    margin-top: 4px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--azul);
+    color: rgba(255,255,255,.7);
+    text-align: center;
+    padding: 28px 24px;
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  footer strong { color: #fff; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-18px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:nth-child(1) { animation-delay: .05s; }
+  .card:nth-child(2) { animation-delay: .12s; }
+  .card:nth-child(3) { animation-delay: .19s; }
+  .card:nth-child(4) { animation-delay: .26s; }
+  .card:nth-child(5) { animation-delay: .33s; }
+  .card:nth-child(6) { animation-delay: .40s; }
+
+  @media (max-width: 600px) {
+    .ubicacion { flex-direction: column; gap: 20px; padding: 28px 24px; }
+    .ubicacion .horario-tag { margin-left: 0; width: 100%; }
+    .grid { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-badge">
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" fill="#fff" opacity=".6"/><circle cx="6" cy="6" r="2.5" fill="#fff"/></svg>
+    Municipalidad Distrital de Los Baños del Inca
+  </div>
+  <h1>Programas Sociales<br><span>para tu bienestar</span></h1>
+  <p>Apoyo integral a los ciudadanos en situación de vulnerabilidad del Distrito de Los Baños del Inca – Cajamarca.</p>
+  <div class="horario-pill">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+    Atención: Lun – Vie &nbsp;·&nbsp; 8:00 am – 4:00 pm
+  </div>
+</header>
+
+<div class="wave">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width:100%;height:60px;">
+    <path d="M0,40 C360,80 1080,0 1440,40 L1440,60 L0,60 Z" fill="#F8FBFF"/>
+  </svg>
+</div>
+
+<!-- PROGRAMAS -->
+<main class="container">
+  <div class="grid">
+
+    <!-- 1. Pensión 65 – AZUL -->
+    <div class="card c-azul">
+      <div class="card-header">
+        <div class="card-icon">👴</div>
+        <div>
+          <div class="card-num">Programa 01</div>
+          <h2>Pensión 65</h2>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="tag">Adulto Mayor</span>
+          <ul class="req">
+            <li>65 años o más con DNI vigente</li>
+            <li>Clasificación SISFOH: pobreza extrema</li>
+            <li>Sin pensión pública ni privada (ONP, AFP, EsSalud)</li>
+            <li>Documentos: Copia de DNI + Declaración Jurada</li>
+          </ul>
+        </div>
+        <div class="beneficio-box">
+          💰 Subvención bimestral de <strong>S/ 250</strong> · Totalmente gratuito
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Contigo – VERDE -->
+    <div class="card c-verde">
+      <div class="card-header">
+        <div class="card-icon">♿</div>
+        <div>
+          <div class="card-num">Programa 02</div>
+          <h2>Programa Contigo</h2>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="tag">Discapacidad Severa</span>
+          <ul class="req">
+            <li>Certificado de Discapacidad Severa (MINSA)</li>
+            <li>Clasificación SISFOH: pobre o pobre extremo</li>
+            <li>Sin ingresos ni pensiones. Sin límite de edad</li>
+          </ul>
+        </div>
+        <div class="beneficio-box">
+          💰 Subsidio <strong>S/ 300</strong> bimestrales + acompañamiento emocional, mejora de vivienda y asesoría legal
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Vaso de Leche – CELESTE -->
+    <div class="card c-celeste">
+      <div class="card-header">
+        <div class="card-icon">🥛</div>
+        <div>
+          <div class="card-num">Programa 03</div>
+          <h2>Vaso de Leche</h2>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="tag">Nutrición Familiar</span>
+          <ul class="req">
+            <li><strong>1.ª prioridad:</strong> Niños 0–6 años, madres gestantes y lactantes</li>
+            <li><strong>2.ª prioridad:</strong> Niños 7–13 años, adultos mayores y personas con discapacidad</li>
+            <li>Documentos: DNI solicitante/beneficiario + tarjeta de control</li>
+          </ul>
+        </div>
+        <div class="beneficio-box">
+          🥣 Ración mensual de <strong>leche y cereal</strong>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Juntos – AMARILLO -->
+    <div class="card c-amarillo">
+      <div class="card-header">
+        <div class="card-icon">👨‍👩‍👧</div>
+        <div>
+          <div class="card-num">Programa 04</div>
+          <h2>Programa Juntos</h2>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="tag">Familias Vulnerables</span>
+          <ul class="req">
+            <li>Salud: controles prenatales, vacunas y controles CRED</li>
+            <li>Educación: matrícula escolar y asistencia ≥ 85 %</li>
+          </ul>
+        </div>
+        <div class="beneficio-box">
+          💰 <strong>S/ 200</strong> cada dos meses al cumplir compromisos en salud y educación
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. SIS – AZUL 2 -->
+    <div class="card c-azul2">
+      <div class="card-header">
+        <div class="card-icon">🏥</div>
+        <div>
+          <div class="card-num">Programa 05</div>
+          <h2>Seguro Integral de Salud (SIS)</h2>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="tag">Cobertura de Salud</span>
+          <ul class="req">
+            <li>Personas vulnerables sin otro seguro de salud</li>
+            <li>Afiliación: DNI original (verificación SISFOH)</li>
+          </ul>
+        </div>
+        <div class="beneficio-box">
+          🩺 Plan PEAS cubre consultas, emergencias, hospitalización, partos, enfermedades crónicas y cáncer
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Beca 18 – VERDE 2 -->
+    <div class="card c-verde2">
+      <div class="card-header">
+        <div class="card-icon">🎓</div>
+        <div>
+          <div class="card-num">Programa 06</div>
+          <h2>Beca 18 – PRONABEC</h2>
+        </div>
+      </div>
+      <div class="card-body">
+        <div>
+          <span class="tag">Educación Superior</span>
+          <ul class="req">
+            <li>Secundaria completa y tercio superior académico</li>
+            <li>Jóvenes de alto rendimiento con escasos recursos</li>
+          </ul>
+        </div>
+        <div class="beneficio-box">
+          🎒 Cobertura integral: matrícula, pensiones, alimentación, alojamiento, laptop, materiales y pasajes
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /grid -->
+
+  <!-- UBICACIÓN -->
+  <div class="ubicacion">
+    <div class="ubicacion-icon">📍</div>
+    <div>
+      <h3>Oficina de Programas Sociales</h3>
+      <p>Urbanización Hurtado Miller, Los Baños del Inca – Cajamarca<br>
+         A espaldas del SENATI · Acuda en horario de atención para trámites, consultas o inscripciones.</p>
+    </div>
+    <div class="horario-tag">
+      <div class="ht-label">Horario de Atención</div>
+      <div class="ht-time">8:00 am – 4:00 pm</div>
+      <div class="ht-days">Lunes a Viernes</div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <strong>© 2026 Municipalidad Distrital de Los Baños del Inca</strong><br>
+  Comprometidos con el desarrollo social de nuestro distrito · Cajamarca, Perú
+</footer>
+
+</body>
+</html>
